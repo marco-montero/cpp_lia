@@ -1,5 +1,16 @@
-cmake_minimum_required (VERSION 3.0)
+cmake_minimum_required (VERSION 3.0 FATAL_ERROR)
 project (LIA C CXX)
+
+set (PACKAGE_NAME "LIA")
+set (PACKAGE_VERSION_NAME "Alpha")
+set (PACKAGE_VERSION_MAJOR "0")
+set (PACKAGE_VERSION_MINOR "1")
+set (PACKAGE_VERSION_PATCH "0")
+
+set (LIA_VERSION "${PACKAGE_VERSION_MAJOR}.${PACKAGE_VERSION_MINOR}")
+set (PACKAGE_VERSION "${PACKAGE_VERSION_MAJOR}.${PACKAGE_VERSION_MINOR}.${PACKAGE_VERSION_PATCH}")
+
+enable_testing()
 
 set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/modules")
 
@@ -15,11 +26,21 @@ else ()
   message (STATUS "The compiler ${CMAKE_CXX_COMPILER} has no C++11 support. Please use a different C++ compiler.")
 endif ()
 
+# set (CMAKE_CXX_FLAGS "${CMAKE_CXX_COMPILER} -Wall -pedantic -Wextra")
+
 # Project include directory
 include_directories (${PROJECT_SOURCE_DIR}/include)
+
+# Adding Boost dependencies
+find_package (Boost REQUIRED
+  COMPONENTS system
+  filesystem
+  )
+
+include_directories (${Boost_INCLUDE_DIRS})
 
 # Build application
 add_subdirectory (src)
 
 # Build tests
-# add_subdirectory (tests)
+add_subdirectory (tests)
